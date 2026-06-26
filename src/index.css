@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-frost dark:bg-ink text-ink dark:text-frost antialiased transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    background-color: rgba(31, 184, 166, 0.35);
+  }
+
+  /* Visible keyboard focus ring everywhere */
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1FB8A6;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(31, 184, 166, 0.35);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(31, 184, 166, 0.55);
+  }
+}
+
+@layer components {
+  /* Instrument-style eyebrow tag, e.g. NODE 01 — ABOUT */
+  .node-tag {
+    @apply font-mono text-[11px] uppercase tracking-[0.2em] text-signal-500 dark:text-signal-400;
+  }
+
+  /* Glass / instrument-panel card */
+  .panel {
+    @apply relative rounded-2xl border border-ink-border/60 dark:border-ink-border bg-white/70 dark:bg-ink-panel/60 backdrop-blur-xl shadow-panel;
+  }
+
+  .panel-light-border {
+    @apply border border-frost-border bg-white/80 backdrop-blur-xl;
+  }
+
+  /* Blueprint corner ticks on panels — reinforces engineering-drawing motif */
+  .corner-ticks::before,
+  .corner-ticks::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(31, 184, 166, 0.55);
+  }
+  .corner-ticks::before {
+    top: 8px;
+    left: 8px;
+    border-top: 1.5px solid;
+    border-left: 1.5px solid;
+  }
+  .corner-ticks::after {
+    bottom: 8px;
+    right: 8px;
+    border-bottom: 1.5px solid;
+    border-right: 1.5px solid;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-signal-500 px-5 py-3 font-body text-sm font-semibold text-ink shadow-glow transition-transform duration-200 hover:-translate-y-0.5 hover:bg-signal-400 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-lg border border-ink-border/70 dark:border-ink-border px-5 py-3 font-body text-sm font-semibold text-ink dark:text-frost transition-all duration-200 hover:-translate-y-0.5 hover:border-signal-500 hover:text-signal-600 dark:hover:text-signal-400 active:translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
